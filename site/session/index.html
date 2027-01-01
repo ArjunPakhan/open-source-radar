@@ -25,7 +25,7 @@
         var t = localStorage.getItem("radar-theme"); if (t) d.dataset.theme = t;
         var s = JSON.parse(localStorage.getItem("radar-tracked-issues") || "{}"), n = 0, m = 0;
         if (s && typeof s === "object") for (var k in s) {
-          var e = s[k]; if (e && ["claimed", "forked", "pr", "merged"].indexOf(e.status) > -1) { n++; if (e.status === "merged") m++; }
+          var e = s[k]; if (e && ["tracked", "claimed", "forked", "pr", "merged"].indexOf(e.status) > -1) { n++; if (e.status === "merged") m++; }
         }
         if (n) d.dataset.tracking = n; if (m) d.dataset.merged = m;
       } catch (e) { }

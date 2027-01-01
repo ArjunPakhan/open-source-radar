@@ -6,7 +6,7 @@ import vm from "node:vm";
 const source = readFileSync(new URL("../site/assets/tracker.js", import.meta.url), "utf8");
 const context = { window: {} };
 vm.runInNewContext(source, context);
-const { STATUSES, load, track, setStatus, untrack, save } = context.window.RadarTracker;
+const { STATUSES, load, track, nextStatus, setStatus, untrack, save } = context.window.RadarTracker;
 
 const ONE = "https://github.com/a/one/issues/1";
 const TWO = "https://github.com/b/two/issues/2";
@@ -24,8 +24,8 @@ function storage(initial = {}) {
   };
 }
 
-test("the statuses run from claimed to merged in order", () => {
-  assert.deepEqual([...STATUSES], ["claimed", "forked", "pr", "merged"]);
+test("the statuses run from tracked to merged in order", () => {
+  assert.deepEqual([...STATUSES], ["tracked", "claimed", "forked", "pr", "merged"]);
 });
 
 test("load returns an empty object when nothing is tracked", () => {
@@ -52,12 +52,12 @@ test("load drops entries that are not objects or have an unknown status", () => 
   assert.deepEqual(Object.keys(load(storage({ "radar-tracked-issues": raw }))), [ONE]);
 });
 
-test("track starts an issue as claimed without mutating the input", () => {
+test("track starts an issue as tracked without mutating the input", () => {
   const state = {};
   const next = track(state, issue, "2026-12-18");
   assert.deepEqual(plain(state), {});
   assert.deepEqual(plain(next[ONE]), {
-    status: "claimed",
+    status: "tracked",
     repo: "a/one",
     title: "Fix typo",
     updated: "2026-12-18",
@@ -75,7 +75,7 @@ test("track keeps the progress of an issue that is already tracked", () => {
 test("setStatus moves an issue forward without mutating the input", () => {
   const state = track({}, issue, "2026-12-18");
   const next = setStatus(state, ONE, "merged", "2026-12-19");
-  assert.equal(state[ONE].status, "claimed");
+  assert.equal(state[ONE].status, "tracked");
   assert.equal(next[ONE].status, "merged");
   assert.equal(next[ONE].updated, "2026-12-19");
   assert.equal(next[ONE].repo, "a/one");
@@ -96,14 +96,14 @@ test("untrack removes one issue and keeps the rest", () => {
   const state = track(track({}, issue, "2026-12-18"), other, "2026-12-18");
   const next = untrack(state, ONE);
   assert.equal(next[ONE], undefined);
-  assert.equal(next[TWO].status, "claimed");
+  assert.equal(next[TWO].status, "tracked");
   assert.ok(state[ONE]);
 });
 
 test("save writes the tracked issues and drops the key when nothing is left", () => {
   const store = storage();
   save(store, track({}, issue, "2026-12-18"));
-  assert.equal(JSON.parse(store.getItem("radar-tracked-issues"))[ONE].status, "claimed");
+  assert.equal(JSON.parse(store.getItem("radar-tracked-issues"))[ONE].status, "tracked");
   save(store, {});
   assert.equal(store.getItem("radar-tracked-issues"), null);
 });
@@ -112,5 +112,14 @@ test("the tracker is also exported as a Node module", () => {
   const module = { exports: {} };
   vm.runInNewContext(source, { module, exports: module.exports });
   assert.equal(typeof module.exports.load, "function");
-  assert.deepEqual([...module.exports.STATUSES], ["claimed", "forked", "pr", "merged"]);
+  assert.deepEqual([...module.exports.STATUSES], ["tracked", "claimed", "forked", "pr", "merged"]);
+});
+
+test("an existing claimed issue loads unchanged and still advances to forked", () => {
+  const claimed = { status: "claimed", repo: issue.repo, title: issue.title, since: "2026-12-17", updated: "2026-12-18" };
+  const store = storage({ "radar-tracked-issues": JSON.stringify({ [ONE]: claimed }) });
+  const state = load(store);
+  assert.deepEqual(plain(track(state, issue, "2026-12-19")[ONE]), claimed);
+  const next = setStatus(state, ONE, nextStatus(state[ONE].status), "2026-12-19");
+  assert.deepEqual(plain(next[ONE]), { ...claimed, status: "forked", updated: "2026-12-19" });
 });

@@ -7,7 +7,7 @@
 
   // Same key and list as tracker.js (pinned by scripts/site_chrome.test.mjs).
   const TRACKER_KEY = "radar-tracked-issues";
-  const STATUSES = ["claimed", "forked", "pr", "merged"];
+  const STATUSES = ["tracked", "claimed", "forked", "pr", "merged"];
   const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
   // English for the strings this file writes, until i18n.js is ready (or if it fails to load).
   const ENGLISH = {
@@ -22,7 +22,7 @@
     "announce.starts": "{program} starts {date}",
     "home.scanned": "scanned {ago}",
   };
-  const STEP_KEYS = { claimed: "go.stepClaim", forked: "go.stepPr", pr: "go.stepReview" };
+  const STEP_KEYS = { tracked: "go.stepClaim", claimed: "go.stepClaim", forked: "go.stepPr", pr: "go.stepReview" };
 
   function t(key, values = {}) {
     const i18n = typeof window !== "undefined" ? window.RadarI18n : null;

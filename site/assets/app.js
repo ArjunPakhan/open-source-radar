@@ -142,6 +142,7 @@
   }
 
   const TRACKER_STATUS_FALLBACKS = {
+    tracked: "Tracking",
     claimed: "Claimed",
     forked: "Forked",
     pr: "PR opened",
@@ -1028,6 +1029,7 @@
     const trackControls = node.querySelector(".track-controls");
     const trackStatus = node.querySelector(".track-status");
     const trackNext = node.querySelector(".track-next");
+    const trackClaim = node.querySelector(".track-claim");
     const trackStop = node.querySelector(".track-stop");
     if (tracker && trackButton && trackControls) {
       const issueTitle = displayTitle(issue.title);
@@ -1050,7 +1052,15 @@
         const shown = entry.done ? "done" : entry.status;
         trackStatus.textContent = trackerStatusLabel(shown);
         trackStatus.dataset.status = shown;
-        const next = entry.done ? null : tracker.nextStatus(entry.status);
+        const step = !entry.done && entry.status === "tracked" ? tracker.nextStep(issue.url, entry) : null;
+        trackClaim.hidden = step?.kind !== "comment";
+        if (!trackClaim.hidden) {
+          trackClaim.href = step.href;
+          const label = trackerText("firstPr.nextComment", "Next: comment to claim it");
+          trackClaim.textContent = label;
+          trackClaim.setAttribute("aria-label", `${label} (${issue.repo})`);
+        }
+        const next = entry.done || entry.status === "tracked" ? null : tracker.nextStatus(entry.status);
         if (next) {
           const nextLabel = trackerStatusLabel(next);
           const nextText = trackerText("tracker.next", `Next: ${nextLabel}`, { status: nextLabel });
@@ -1074,13 +1084,13 @@
         trackedIssues = tracker.update(siteStorage(), (fresh) => tracker.track(fresh, { url: issue.url, repo: issue.repo, title: issueTitle }, tracker.today()), trackedIssues);
         renderTrack();
         trackButton.closest("details")?.removeAttribute("open");
-        (trackNext.hidden ? trackStop : trackNext).focus();
+        (trackClaim.hidden ? (trackNext.hidden ? trackStop : trackNext) : trackClaim).focus();
       });
       trackNext.addEventListener("click", () => {
         let next = null;
         trackedIssues = tracker.update(siteStorage(), (fresh) => {
           const entry = fresh[issue.url];
-          next = entry && !entry.done ? tracker.nextStatus(entry.status) : null;
+          next = entry && !entry.done && entry.status !== "tracked" ? tracker.nextStatus(entry.status) : null;
           return next ? tracker.setStatus(fresh, issue.url, next, tracker.today()) : fresh;
         }, trackedIssues);
         renderTrack();

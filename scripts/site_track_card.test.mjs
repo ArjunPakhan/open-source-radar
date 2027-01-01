@@ -42,6 +42,8 @@ test("tracked status survives a reload through storage", () => {
   let state = load(store);
   state = track(state, issue, "2026-12-21");
   state = setStatus(state, issue.url, nextStatus(state[issue.url].status), "2026-12-21");
+  assert.equal(state[issue.url].status, "claimed");
+  state = setStatus(state, issue.url, nextStatus(state[issue.url].status), "2026-12-21");
   save(store, state);
 
   const reloaded = load(store);
@@ -75,6 +77,15 @@ test("app.js wires accessible controls, persistence, forkUrl on forked, and focu
   assert.match(app, /trackButton\.focus\(\)/);
 });
 
+test("both card pages link to the shared claim step", () => {
+  for (const [html, script] of [[index, app], [read("../site/for-you/index.html"), read("../site/assets/for-you.js")]]) {
+    assert.match(html, /<a class="link-button track-claim" hidden><\/a>/);
+    assert.match(script, /tracker\.nextStep\(issue\.url, entry\)/);
+    assert.match(script, /trackClaim\.href = step\.href/);
+    assert.match(script, /trackerText\("firstPr\.nextComment", "Next: comment to claim it"\)/);
+  }
+});
+
 test("tracker controls are styled for light/dark themes and omitted from print", () => {
   assert.match(css, /\.track-issue \{ font-size: var\(--step--1\)/);
   assert.match(css, /\.track-status \{[\s\S]*var\(--teal-strong\)/);
@@ -95,5 +106,5 @@ test("home page cards write through tracker.update and redraw when another tab c
 test("a card shows Done for an issue marked done on /first-pr/, without a Next button", () => {
   assert.match(app, /done: "Done"/);
   assert.match(app, /const shown = entry\.done \? "done" : entry\.status;/);
-  assert.match(app, /const next = entry\.done \? null : tracker\.nextStatus\(entry\.status\);/);
+  assert.match(app, /const next = entry\.done \|\| entry\.status === "tracked" \? null : tracker\.nextStatus\(entry\.status\);/);
 });

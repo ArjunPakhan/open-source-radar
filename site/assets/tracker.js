@@ -4,7 +4,7 @@
   "use strict";
 
   const KEY = "radar-tracked-issues";
-  const STATUSES = ["claimed", "forked", "pr", "merged"];
+  const STATUSES = ["tracked", "claimed", "forked", "pr", "merged"];
 
   function isPlainObject(value) {
     return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -452,7 +452,7 @@
   }
 
   // What to do next for an issue at this step.
-  function nextStep(url, entry, derived) {
+  function nextStep(url, entry, derived = derive(entry)) {
     const base = `https://github.com/${parseIssueUrl(url)?.repo || entry?.repo}`;
     const prUrl = derived.pr ? derived.pr.url : `${base}/pulls`;
     if (derived.step === "tracked") return { kind: "comment", href: url };

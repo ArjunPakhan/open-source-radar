@@ -541,6 +541,17 @@ test("marked done reads as done by you, never as a merge", async () => {
   assert.deepEqual(steps, ["Tracked", "Claimed", "PR opened", "Done"]);
 });
 
+test("a newly tracked issue links to the GitHub issue to claim it", async () => {
+  const storage = panelStorage({
+    "radar-tracked-issues": tracked({ status: "tracked" }),
+    "radar-tracker-checks": JSON.stringify({ [AIRFLOW_ISSUE]: { at: Date.now(), prs: [], people: [] } }),
+  });
+  const row = (await bootPanel({ storage })).panel.find("my-pr");
+  const [link] = row.find("my-pr-next").all;
+  assert.equal(link.textContent, "Next: comment to claim it");
+  assert.equal(link.href, AIRFLOW_ISSUE);
+});
+
 test("step names match the home page cards", async () => {
   const storage = panelStorage({
     "radar-tracked-issues": tracked({ status: "forked" }),

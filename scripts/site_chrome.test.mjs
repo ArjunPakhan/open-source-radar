@@ -304,12 +304,13 @@ test("the tracked count and the next step fill from radar-tracked-issues", () =>
     b: { status: "pr", updated: "2026-12-20" },
     c: { status: "merged", updated: "2026-12-24" },
     d: { status: "bogus" },
+    e: { status: "tracked", updated: "2026-12-25" },
   };
   const { api, doc, storage } = loadSite({ store: { "radar-tracked-issues": JSON.stringify(state) }, elements });
   api.fillTracking(doc, storage);
-  assert.equal(count.textContent, "3");
-  assert.equal(label.textContent, "Tracked issues: 3");
-  assert.equal(step.textContent, "Next: answer review comments");
+  assert.equal(count.textContent, "4");
+  assert.equal(label.textContent, "Tracked issues: 4");
+  assert.equal(step.textContent, "Next: comment on the issue to claim it");
   assert.equal(link.getAttribute("href"), "../first-pr/#my-prs");
 });
 

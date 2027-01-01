@@ -484,6 +484,14 @@ test("checks are saved per issue and broken cache data reads as empty", () => {
 
 // ---- Next steps -----------------------------------------------------------------------------
 
+test("a newly tracked issue points to its GitHub issue from the cards and My PRs", () => {
+  const newEntry = T.track({}, { url: ISSUE, repo: "apache/airflow" }, "2026-12-25")[ISSUE];
+  const card = T.nextStep(ISSUE, newEntry);
+  const panel = T.nextStep(ISSUE, newEntry, T.derive(newEntry, null, ""));
+  assert.deepEqual(plain(card), { kind: "comment", href: ISSUE });
+  assert.deepEqual(plain(panel), plain(card));
+});
+
 test("nextStep points to the issue, the fork, the compare page or the PR", () => {
   const prUrl = "https://github.com/apache/airflow/pull/79476";
   const pr = { url: prUrl, number: 79476, state: "open", author: "radar-demo-me" };
@@ -651,7 +659,7 @@ test("two tabs: every write re-reads storage, so one tab never undoes the other"
   home = T.update(storage, (fresh) => T.track(fresh, { url: B_ISSUE, repo: "apache/airflow", title: "Docs" }, "2026-12-25"), home);
   let stored = T.load(storage);
   assert.equal(stored[ISSUE].done, true, "the panel's change survives the home tab's write");
-  assert.equal(stored[B_ISSUE].status, "claimed");
+  assert.equal(stored[B_ISSUE].status, "tracked");
   assert.deepEqual(plain(home), plain(stored), "the writer gets the merged list back");
   // Removing in one tab isn't brought back by the other.
   panel = T.update(storage, (fresh) => T.untrack(fresh, B_ISSUE), panel);
