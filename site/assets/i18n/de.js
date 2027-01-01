@@ -347,6 +347,8 @@
   "issue.forkTitle": "Erstelle deine eigene Kopie von {name} auf GitHub, um daran zu arbeiten. Meist der nächste Schritt, nachdem dir das Issue zugewiesen wurde.",
   "tracker.track": "Verfolgen",
   "tracker.trackTitle": "Verfolge deinen Fortschritt bei diesem Issue",
+  "tracker.status.tracked": "Wird verfolgt",
+  "tracker.claimedIt": "Ich habe es übernommen",
   "tracker.status.claimed": "Übernommen",
   "tracker.status.forked": "Geforkt",
   "tracker.status.pr": "PR geöffnet",

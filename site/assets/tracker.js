@@ -257,7 +257,8 @@
     let base = "tracked";
     if (pr) base = pr.state === "merged" ? "merged" : pr.state === "open" ? "pr" : "closed";
     else if (status === "pr" || status === "merged") base = "pr";
-    else if (status === "forked" || (me !== "" && people.includes(me))) base = "engaged";
+    // "claimed" used to be stored by Track this itself; now it means you said so, like "forked".
+    else if (status === "claimed" || status === "forked" || (me !== "" && people.includes(me))) base = "engaged";
     const finished = entry?.done === true || status === "merged";
     const step = base === "merged" ? "merged" : finished ? "done" : base;
 

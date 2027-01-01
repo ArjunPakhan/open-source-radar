@@ -347,6 +347,8 @@
   "issue.forkTitle": "Buat salinan {name} milik Anda sendiri di GitHub untuk dikerjakan. Biasanya langkah berikutnya setelah maintainer menugaskan issue ke Anda.",
   "tracker.track": "Lacak",
   "tracker.trackTitle": "Lacak progres Anda di issue ini",
+  "tracker.status.tracked": "Dipantau",
+  "tracker.claimedIt": "Sudah saya klaim",
   "tracker.status.claimed": "Diklaim",
   "tracker.status.forked": "Sudah di-fork",
   "tracker.status.pr": "PR dibuka",

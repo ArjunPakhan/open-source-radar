@@ -515,6 +515,8 @@
   "issue.forkTitle": "काम करने के लिए GitHub पर {name} की अपनी कॉपी बनाएं। आमतौर पर मेंटेनर के issue असाइन करने के बाद यही अगला कदम है।",
   "tracker.track": "ट्रैक करें",
   "tracker.trackTitle": "इस issue पर अपनी प्रगति ट्रैक करें",
+  "tracker.status.tracked": "ट्रैक हो रहा है",
+  "tracker.claimedIt": "मैंने इसे क्लेम कर लिया",
   "tracker.status.claimed": "क्लेम किया",
   "tracker.status.forked": "फ़ोर्क किया",
   "tracker.status.pr": "PR खोला",

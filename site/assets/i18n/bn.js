@@ -422,6 +422,8 @@
   "issue.forkTitle": "কাজ করার জন্য GitHub-এ {name}-এর নিজের একটি কপি তৈরি করুন। মেইনটেইনার issue দিলে সাধারণত এটাই পরের ধাপ।",
   "tracker.track": "ট্র্যাক করুন",
   "tracker.trackTitle": "এই issue-তে আপনার অগ্রগতি ট্র্যাক করুন",
+  "tracker.status.tracked": "ট্র্যাক করা হচ্ছে",
+  "tracker.claimedIt": "আমি দাবি করেছি",
   "tracker.status.claimed": "দাবি করা হয়েছে",
   "tracker.status.forked": "ফর্ক করা হয়েছে",
   "tracker.status.pr": "PR খোলা হয়েছে",

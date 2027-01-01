@@ -347,6 +347,8 @@
   "issue.forkTitle": "Створіть власну копію {name} на GitHub для роботи. Зазвичай це наступний крок після того, як вам призначили задачу.",
   "tracker.track": "Відстежувати",
   "tracker.trackTitle": "Відстежуйте свій прогрес у цій задачі",
+  "tracker.status.tracked": "Відстежується",
+  "tracker.claimedIt": "Уже за мною",
   "tracker.status.claimed": "Взято",
   "tracker.status.forked": "Форк зроблено",
   "tracker.status.pr": "PR відкрито",

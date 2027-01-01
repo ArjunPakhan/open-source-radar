@@ -13,7 +13,7 @@
   const ENGLISH = {
     "nav.myPrsCount": "Tracked issues: {count}",
     "go.nextStepFormat": "Next: {step}",
-    "go.stepClaim": "comment on the issue to claim it",
+    "go.stepClaim": "comment to claim it",
     "go.stepPr": "open your pull request",
     "go.stepReview": "answer review comments",
     "go.myPrsWhy": "Where each one stands and what to do next",
@@ -22,7 +22,7 @@
     "announce.starts": "{program} starts {date}",
     "home.scanned": "scanned {ago}",
   };
-  const STEP_KEYS = { tracked: "go.stepClaim", claimed: "go.stepClaim", forked: "go.stepPr", pr: "go.stepReview" };
+  const STEP_KEYS = { tracked: "go.stepClaim", claimed: "go.stepPr", forked: "go.stepPr", pr: "go.stepReview" };
 
   function t(key, values = {}) {
     const i18n = typeof window !== "undefined" ? window.RadarI18n : null;

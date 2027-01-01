@@ -310,7 +310,7 @@ test("the tracked count and the next step fill from radar-tracked-issues", () =>
   api.fillTracking(doc, storage);
   assert.equal(count.textContent, "4");
   assert.equal(label.textContent, "Tracked issues: 4");
-  assert.equal(step.textContent, "Next: comment on the issue to claim it");
+  assert.equal(step.textContent, "Next: comment to claim it");
   assert.equal(link.getAttribute("href"), "../first-pr/#my-prs");
 });
 
@@ -380,10 +380,11 @@ test("the tracked link is an icon that can't collapse, a count, and a label for 
   }
 });
 
-test("the step line maps claimed, forked and pr", () => {
+test("the step line maps tracked, claimed, forked and pr", () => {
   const { api } = loadSite();
   const key = (status) => api.nextStepKey([["u", { status }]]);
-  assert.equal(key("claimed"), "go.stepClaim");
+  assert.equal(key("tracked"), "go.stepClaim");
+  assert.equal(key("claimed"), "go.stepPr");
   assert.equal(key("forked"), "go.stepPr");
   assert.equal(key("pr"), "go.stepReview");
   assert.equal(key("merged"), null);

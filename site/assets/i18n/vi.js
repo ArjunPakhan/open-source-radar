@@ -347,6 +347,8 @@
   "issue.forkTitle": "Tạo bản sao {name} của riêng bạn trên GitHub để làm việc. Thường là bước tiếp theo sau khi maintainer giao issue cho bạn.",
   "tracker.track": "Theo dõi",
   "tracker.trackTitle": "Theo dõi tiến độ của bạn với issue này",
+  "tracker.status.tracked": "Đang theo dõi",
+  "tracker.claimedIt": "Tôi đã nhận việc",
   "tracker.status.claimed": "Đã nhận",
   "tracker.status.forked": "Đã fork",
   "tracker.status.pr": "Đã mở PR",

@@ -79,10 +79,23 @@ test("app.js wires accessible controls, persistence, forkUrl on forked, and focu
 
 test("both card pages link to the shared claim step", () => {
   for (const [html, script] of [[index, app], [read("../site/for-you/index.html"), read("../site/assets/for-you.js")]]) {
-    assert.match(html, /<a class="link-button track-claim" hidden><\/a>/);
+    assert.match(html, /<a class="link-button track-claim" target="_blank" rel="noopener" hidden><\/a>/);
     assert.match(script, /tracker\.nextStep\(issue\.url, entry\)/);
     assert.match(script, /trackClaim\.href = step\.href/);
-    assert.match(script, /trackerText\("firstPr\.nextComment", "Next: comment to claim it"\)/);
+    assert.match(script, /trackerText\("go\.stepClaim", "comment to claim it"\)/);
+  }
+});
+
+test("a tracked issue can be marked claimed from the card, so it never gets stuck at Tracking", () => {
+  for (const script of [app, read("../site/assets/for-you.js")]) {
+    assert.match(script, /next === "claimed"\s*\? trackerText\("tracker\.claimedIt", "I've claimed it"\)/);
+    assert.doesNotMatch(script, /status (?:!==|===) "tracked" (?:\?|&&) (?:null|tracker\.nextStatus)/, "the button isn't switched off for tracked issues");
+  }
+  for (const code of ["bn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "pl", "pt", "th", "tr", "uk", "vi", "zh"]) {
+    const locale = read(`../site/assets/i18n/${code}.js`);
+    for (const key of ["tracker.status.tracked", "tracker.claimedIt", "go.stepClaim", "go.nextStepFormat"]) {
+      assert.ok(locale.includes(`"${key}": "`), `${code} has ${key}`);
+    }
   }
 });
 
@@ -106,5 +119,5 @@ test("home page cards write through tracker.update and redraw when another tab c
 test("a card shows Done for an issue marked done on /first-pr/, without a Next button", () => {
   assert.match(app, /done: "Done"/);
   assert.match(app, /const shown = entry\.done \? "done" : entry\.status;/);
-  assert.match(app, /const next = entry\.done \|\| entry\.status === "tracked" \? null : tracker\.nextStatus\(entry\.status\);/);
+  assert.match(app, /const next = entry\.done \? null : tracker\.nextStatus\(entry\.status\);/);
 });

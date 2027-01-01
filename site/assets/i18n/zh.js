@@ -347,6 +347,8 @@
   "issue.forkTitle": "在 GitHub 上创建 {name} 的个人副本来开展工作。通常是维护者把 issue 分配给你之后的下一步。",
   "tracker.track": "跟踪",
   "tracker.trackTitle": "跟踪你在这个 issue 上的进度",
+  "tracker.status.tracked": "跟踪中",
+  "tracker.claimedIt": "我已认领",
   "tracker.status.claimed": "已认领",
   "tracker.status.forked": "已 Fork",
   "tracker.status.pr": "已开 PR",

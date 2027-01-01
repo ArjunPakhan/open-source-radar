@@ -805,7 +805,8 @@ select:not([multiple]) {
   text-decoration: none;
 }
 .issue-actions .claim-copy:hover { border-color: var(--ink-3); color: var(--ink); }
-.issue-actions .track-next { color: var(--teal-strong); font-weight: 600; }
+.issue-actions :is(.track-next, .track-claim) { color: var(--teal-strong); font-weight: 600; }
+.issue-actions .track-claim:not([hidden]) + .track-next { color: var(--ink); font-weight: 500; }
 .row-more { position: relative; }
 .row-more > summary {
   display: inline-flex;
@@ -1077,7 +1078,7 @@ a.level:hover { color: var(--ink); text-decoration: underline; }
 .track-controls[hidden] { display: none; }
 .track-status { padding: 0 0.375rem; border-radius: var(--radius-s); border: 1px solid var(--teal); background: var(--surface); color: var(--teal-strong); font-weight: 600; font-size: 0.8125rem; white-space: nowrap; }
 .track-status[data-status="merged"] { background: var(--accent); border-color: transparent; color: var(--on-accent); }
-.track-next { font-size: var(--step--1); font-weight: 600; color: var(--teal-strong); }
+.track-next, .track-claim { font-size: var(--step--1); font-weight: 600; color: var(--teal-strong); }
 .track-stop { font-size: var(--step--1); font-weight: 500; color: var(--ink-soft); }
 .hidden-repos { margin: -0.25rem 0 0.75rem; color: var(--ink-soft); font-size: 0.9rem; }
 .hidden-repos-list {

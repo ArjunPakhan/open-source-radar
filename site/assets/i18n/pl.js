@@ -347,6 +347,8 @@
   "issue.forkTitle": "Utwórz własną kopię {name} na GitHubie, by na niej pracować. Zwykle to następny krok po przypisaniu Ci zgłoszenia.",
   "tracker.track": "Śledź",
   "tracker.trackTitle": "Śledź swoje postępy w tym zgłoszeniu",
+  "tracker.status.tracked": "Śledzone",
+  "tracker.claimedIt": "Już zajęte przeze mnie",
   "tracker.status.claimed": "Zajęte",
   "tracker.status.forked": "Sforkowane",
   "tracker.status.pr": "PR otwarty",

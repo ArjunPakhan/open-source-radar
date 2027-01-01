@@ -347,6 +347,8 @@
   "issue.forkTitle": "Üzerinde çalışmak için GitHub'da kendi {name} kopyanızı oluşturun. Genelde bakımcı issue'yu size atadıktan sonraki adımdır.",
   "tracker.track": "Takip et",
   "tracker.trackTitle": "Bu issue'daki ilerlemenizi takip edin",
+  "tracker.status.tracked": "Takip ediliyor",
+  "tracker.claimedIt": "Üstlendim",
   "tracker.status.claimed": "Üstlenildi",
   "tracker.status.forked": "Fork'landı",
   "tracker.status.pr": "PR açıldı",

@@ -69,7 +69,7 @@ const mergedPull = {
   user: { login: "radar-demo-ana" },
 };
 
-const entry = (status = "claimed", extra = {}) => ({ status, repo: "apache/airflow", title: "Filter by tag box", updated: "2026-12-12", since: "2026-12-12", ...extra });
+const entry = (status = "tracked", extra = {}) => ({ status, repo: "apache/airflow", title: "Filter by tag box", updated: "2026-12-12", since: "2026-12-12", ...extra });
 
 // ---- URLs and usernames ---------------------------------------------------------------------
 
@@ -174,7 +174,10 @@ test("apiError reads rate limits, missing issues and other failures", () => {
 // ---- Status ---------------------------------------------------------------------------------
 
 test("without a check, the stored status decides the step", () => {
-  assert.equal(T.derive(entry("claimed"), null, "").step, "tracked");
+  assert.equal(T.derive(entry("tracked"), null, "").step, "tracked");
+  // Said by you on a card, with or without a username to check it against.
+  assert.equal(T.derive(entry("claimed"), null, "").step, "engaged");
+  assert.equal(T.derive(entry("claimed"), { at: NOW, prs: [], people: [] }, "radar-demo-me").step, "engaged");
   assert.equal(T.derive(entry("forked"), null, "").step, "engaged");
   assert.equal(T.derive(entry("pr"), null, "").step, "pr");
   // Merged by hand with nothing from GitHub yet: finished, but not shown as a merge.
@@ -213,7 +216,7 @@ test("without a username, pull requests opened since you started tracking count"
   assert.equal(result.pr.number, 78981);
   assert.equal(result.mine, false);
   // Tracked after the merge: that PR was someone else's work, not yours.
-  assert.equal(T.derive(entry("claimed", { since: "2026-12-20" }), check, "").step, "tracked");
+  assert.equal(T.derive(entry("tracked", { since: "2026-12-20" }), check, "").step, "tracked");
 });
 
 test("an open pull request means PR opened, and beats a closed one", () => {
@@ -269,7 +272,7 @@ test("marking an issue done records it as done by you and never invents a merge"
   assert.equal(afterClose.step, "done");
   assert.equal(afterClose.base, "closed");
   assert.equal(afterClose.pr.state, "closed");
-  assert.equal(plain(T.derive(entry("claimed", { done: true }), null, "")).base, "tracked");
+  assert.equal(plain(T.derive(entry("tracked", { done: true }), null, "")).base, "tracked");
   // "Merged" set by hand on a home page card is the same: finished, not a merge.
   assert.equal(T.derive({ ...entry("merged"), repo: "excalidraw/excalidraw" }, closed, "radar-demo-eli").step, "done");
   // A merged pull request GitHub found is still a merge.
@@ -492,6 +495,14 @@ test("a newly tracked issue points to its GitHub issue from the cards and My PRs
   assert.deepEqual(plain(panel), plain(card));
 });
 
+test("once you say you claimed it, My PRs moves on to the fork like the card does", () => {
+  const start = T.track({}, { url: ISSUE, repo: "apache/airflow" }, "2026-12-25");
+  const said = T.setStatus(start, ISSUE, T.nextStatus(start[ISSUE].status), "2026-12-26")[ISSUE];
+  assert.equal(said.status, "claimed");
+  assert.deepEqual(plain(T.nextStep(ISSUE, said)), { kind: "fork", href: "https://github.com/apache/airflow/fork" });
+  assert.equal(T.nextStatus(said.status), "forked");
+});
+
 test("nextStep points to the issue, the fork, the compare page or the PR", () => {
   const prUrl = "https://github.com/apache/airflow/pull/79476";
   const pr = { url: prUrl, number: 79476, state: "open", author: "radar-demo-me" };
@@ -707,7 +718,7 @@ test("entries saved before tracking dates existed get one from their last change
 
 test("without a tracking date, only your own or a pasted pull request counts", () => {
   const check = { at: NOW, ...T.fromTimeline(airflowMerged, "apache/airflow") };
-  const undated = { status: "claimed", repo: "apache/airflow", title: "Filter", updated: "2026-12-12" };
+  const undated = { status: "tracked", repo: "apache/airflow", title: "Filter", updated: "2026-12-12" };
   assert.equal(T.derive(undated, check, "").step, "tracked");
   assert.equal(T.derive(undated, check, "radar-demo-ana").step, "merged");
 });

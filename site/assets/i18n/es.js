@@ -513,6 +513,8 @@
   "issue.forkTitle": "Crea tu propia copia de {name} en GitHub para trabajar. Suele ser el paso siguiente cuando el mantenedor te asigna la issue.",
   "tracker.track": "Seguir",
   "tracker.trackTitle": "Sigue tu avance en este issue",
+  "tracker.status.tracked": "En seguimiento",
+  "tracker.claimedIt": "Ya lo pedí",
   "tracker.status.claimed": "Reclamado",
   "tracker.status.forked": "Con fork",
   "tracker.status.pr": "PR abierto",

@@ -347,6 +347,8 @@
   "issue.forkTitle": "作業用に GitHub 上で {name} の自分用コピーを作ります。メンテナーに担当を任された後の次のステップです。",
   "tracker.track": "追跡する",
   "tracker.trackTitle": "この Issue の進み具合を記録します",
+  "tracker.status.tracked": "追跡中",
+  "tracker.claimedIt": "担当を伝えました",
   "tracker.status.claimed": "担当表明済み",
   "tracker.status.forked": "フォーク済み",
   "tracker.status.pr": "PR 作成済み",

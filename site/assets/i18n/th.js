@@ -347,6 +347,8 @@
   "issue.forkTitle": "สร้างสำเนา {name} ของคุณเองบน GitHub เพื่อทำงาน ปกติเป็นขั้นตอนถัดไปหลังผู้ดูแลมอบหมาย issue ให้คุณ",
   "tracker.track": "ติดตาม",
   "tracker.trackTitle": "ติดตามความคืบหน้าของคุณใน issue นี้",
+  "tracker.status.tracked": "กำลังติดตาม",
+  "tracker.claimedIt": "ฉันขอรับงานแล้ว",
   "tracker.status.claimed": "รับงานแล้ว",
   "tracker.status.forked": "Fork แล้ว",
   "tracker.status.pr": "เปิด PR แล้ว",

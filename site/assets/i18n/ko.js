@@ -347,6 +347,8 @@
   "issue.forkTitle": "작업할 수 있도록 GitHub에 {name}의 내 복사본을 만듭니다. 보통 메인테이너가 이슈를 배정한 뒤의 다음 단계입니다.",
   "tracker.track": "추적하기",
   "tracker.trackTitle": "이 이슈의 진행 상황을 기록합니다",
+  "tracker.status.tracked": "추적 중",
+  "tracker.claimedIt": "맡겠다고 알렸어요",
   "tracker.status.claimed": "맡음",
   "tracker.status.forked": "포크함",
   "tracker.status.pr": "PR 열림",
